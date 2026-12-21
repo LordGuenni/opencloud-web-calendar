@@ -2,22 +2,30 @@
 
 All notable changes to `opencloud-web-calendar` are documented in this file.
 
-## [Unreleased]
+## [1.4.0](https://github.com/LordGuenni/opencloud-web-calendar/releases/tag/v1.4.0) - 2026-12-21
 
 ### Added
 
 - OpenCloud 9.3.0 compatibility (`@opencloud-eu/*` v9.0.0)
 - Per-app default Content Security Policy file (`public/csp.defaults.yaml`) for OpenCloud 9.3.0+ automatic CSP merging
 - Release updater script (`scripts/update.sh`) with checksum verification, `manifest.json` validation, atomic directory swap, rollback, and `--dry-run` mode
+- OpenCloud 9.3.0 RTL support (reactive `direction` synced to `document.documentElement.dir`, FullCalendar RTL direction, and logical Tailwind CSS utilities)
 - SHA-256 release checksums (`web-calendar.zip.sha256`) and CI quality checks (`check:types`, `lint`, `format:check`, `test:unit`)
+- Expanded unit test suite covering extension registration, CalDAV auth/SSRF guards, calendar polling/visibility persistence, Graph user profiles, and reactive i18n
 
 ### Changed
 
+- Adopted OpenCloud `useThemeStore()` for dark-mode detection and scoped dark-mode CSS to `.web-calendar-root` (including all teleported dialogs/panels) to eliminate global style leaks into OpenCloud chrome
 - Updated local Docker Compose dev stack to OpenCloud `9.3.0`, fixed app mount path to `/web/apps/web-calendar`, configured `PROXY_CSP_CONFIG_FILE_LOCATION` per-app globbing, and ran `builder`/`builder-watch` as non-root host UID/GID
+
+### Fixed
+
+- Preserved calendar visibility toggles across 30s background polls (with safe `localStorage` persistence), reused cached `calendarHomeUrl` via `refreshCalendars()` to eliminate redundant PROPFIND calls, and paused polling when hidden or in flight
+- Hardened typed `useAuthStore`/`useUserStore` access, added `encodeURIComponent` on Graph user profile lookups, made `useLanguage` reactive to `preferredLanguage`, and resolved all ESLint warnings and Prettier drift
 
 ### Removed
 
-- Removed unused root debug script `test-parser.ts` and leftover `web-app-skeleton` release boilerplate
+- Removed unused `vue3-gettext` (`^2.4.0`), `ts-node`, root debug script `test-parser.ts`, and leftover `web-app-skeleton` release boilerplate
 
 ## [1.3.1](https://github.com/LordGuenni/opencloud-web-calendar/releases/tag/v1.3.1) - 2026-11-20
 
